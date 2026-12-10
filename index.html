@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KoEM SaRiNRiTHY | Portfolio</title>
+    <meta name="description"
+        content="Portfolio of KoEM SaRiNRiTHY, a learner in UX/UI design, full-stack web development and cybersecurity in Phnom Penh.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0e1116;
+            --card: #151a22;
+            --line: #262d38;
+            --text: #ece8df;
+            --muted: #9aa3b2;
+            --amber: #ffb454;
+            --teal: #5eead4;
+            --serif: 'Fraunces', Georgia, serif;
+            --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --mono: ui-monospace, Consolas, monospace
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-padding-top: 70px
+        }
+
+        @media (prefers-reduced-motion:no-preference) {
+            html {
+                scroll-behavior: smooth
+            }
+        }
+
+        body {
+            margin: 0;
+            background: var(--ink);
+            color: var(--text);
+            font: 17px/1.7 var(--sans)
+        }
+
+        a {
+            color: inherit
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--amber);
+            outline-offset: 4px
+        }
+
+        #net {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 24px;
+            background: linear-gradient(var(--ink), rgba(14, 17, 22, 0))
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-weight: 700;
+            color: var(--amber);
+            text-decoration: none;
+            white-space: nowrap
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            font-size: 15px;
+            overflow-x: auto;
+            scrollbar-width: none
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            white-space: nowrap;
+            transition: color .2s
+        }
+
+        nav a:hover {
+            color: var(--text)
+        }
+
+        main,
+        footer {
+            position: relative;
+            z-index: 1
+        }
+
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 22px
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 80px
+        }
+
+        .hi {
+            font-family: var(--mono);
+            color: var(--teal);
+            font-size: 15px;
+            margin: 0 0 14px
+        }
+
+        h1 {
+            font-family: var(--serif);
+            font-weight: 700;
+            font-size: clamp(40px, 10vw, 92px);
+            line-height: 1;
+            margin: 0;
+            letter-spacing: -.02em;
+            overflow-wrap: anywhere
+        }
+
+        .bar {
+            height: 3px;
+            width: 0;
+            background: linear-gradient(90deg, var(--amber), var(--teal));
+            margin: 22px 0;
+            animation: grow 1.2s .3s ease forwards
+        }
+
+        @keyframes grow {
+            to {
+                width: min(260px, 60%)
+            }
+        }
+
+        .sub {
+            font-size: clamp(18px, 2.6vw, 23px);
+            color: var(--muted);
+            max-width: 34ch;
+            margin: 0
+        }
+
+        .sub b {
+            color: var(--text);
+            font-weight: 500
+        }
+
+        .go {
+            display: inline-flex;
+            gap: 10px;
+            margin-top: 30px;
+            color: var(--amber);
+            text-decoration: none;
+            font-family: var(--mono);
+            font-size: 15px
+        }
+
+        .go span {
+            transition: transform .2s
+        }
+
+        .go:hover span {
+            transform: translateX(6px)
+        }
+
+        section {
+            padding-top: 96px
+        }
+
+        h2 {
+            font-family: var(--serif);
+            font-size: clamp(28px, 5vw, 40px);
+            margin: 0 0 24px;
+            line-height: 1.2
+        }
+
+        h2 small {
+            display: block;
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--teal);
+            font-weight: 400;
+            margin-bottom: 6px
+        }
+
+        .card {
+            background: rgba(21, 26, 34, .9);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 26px;
+            transition: border-color .25s, transform .25s
+        }
+
+        .card:hover {
+            border-color: var(--amber);
+            transform: translateY(-3px)
+        }
+
+        .card p {
+            margin: 0 0 14px
+        }
+
+        .card p:last-child {
+            margin: 0
+        }
+
+        .grid {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr))
+        }
+
+        h3 {
+            font-family: var(--mono);
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--amber);
+            margin: 0 0 14px;
+            text-transform: uppercase;
+            letter-spacing: .08em
+        }
+
+        .tags {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .tags li {
+            padding: 3px 12px;
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            font-size: 15px;
+            transition: background .2s, border-color .2s, color .2s
+        }
+
+        .tags li:hover {
+            background: var(--teal);
+            border-color: var(--teal);
+            color: #06201c
+        }
+
+        ol {
+            list-style: none;
+            margin: 0 0 18px;
+            padding: 0 0 0 24px;
+            border-left: 2px solid var(--line)
+        }
+
+        ol li {
+            position: relative;
+            padding: 0 0 22px
+        }
+
+        ol li::before {
+            content: "";
+            position: absolute;
+            left: -31px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--ink);
+            border: 2px solid var(--teal)
+        }
+
+        ol b {
+            font-family: var(--serif);
+            font-size: 20px;
+            display: block
+        }
+
+        ol span {
+            color: var(--muted)
+        }
+
+        .soon {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-style: dashed
+        }
+
+        .pulse {
+            flex: none;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--amber);
+            animation: p 1.6s ease-in-out infinite
+        }
+
+        @keyframes p {
+            50% {
+                opacity: .25;
+                transform: scale(.7)
+            }
+        }
+
+        .links {
+            display: grid;
+            gap: 12px
+        }
+
+        .links a {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 16px 20px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: rgba(21, 26, 34, .9);
+            text-decoration: none;
+            transition: border-color .2s, padding .2s
+        }
+
+        .links a:hover {
+            border-color: var(--teal);
+            padding-left: 28px
+        }
+
+        .links b {
+            font-family: var(--mono);
+            font-weight: 400;
+            color: var(--teal)
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            padding: 90px 22px 40px
+        }
+
+        .js .rv {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity .7s, transform .7s
+        }
+
+        .js .rv.show {
+            opacity: 1;
+            transform: none
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important
+            }
+
+            .bar {
+                width: min(260px, 60%)
+            }
+
+            .js .rv {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        @media (max-width:560px) {
+            body {
+                font-size: 16px
+            }
+
+            header {
+                padding: 12px 16px
+            }
+
+            nav {
+                gap: 14px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="net" aria-hidden="true"></canvas>
+    <header>
+        <a class="logo" href="#top">KS</a>
+        <nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#learning">Learning</a><a
+                href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+    </header>
+
+    <main id="top">
+        <div class="hero">
+            <p class="hi">&gt; hello, my name is</p>
+            <h1>KoEM SaRiNRiTHY</h1>
+            <div class="bar"></div>
+            <p class="sub">A learner in <b>UX/UI</b>, <b>full-stack web</b> and <b>cybersecurity</b>. Phnom Penh.</p>
+            <a class="go" href="#about">scroll to connect <span>&rarr;</span></a>
+        </div>
+
+        <section id="about">
+            <h2><small>about</small>Design it clearly. Build it safely.</h2>
+            <div class="card rv">
+                <p>I design and build web interfaces, and I am learning how to defend them. I started in web
+                    development, found my real interest in user experience, and keep going deeper: Linux servers,
+                    networks, and the security habits that keep both safe.</p>
+                <p>I believe secure software starts with clear design. When people understand an interface, they make
+                    fewer risky mistakes.</p>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2><small>skills</small>What I work with</h2>
+            <div class="grid">
+                <div class="card rv">
+                    <h3>Design</h3>
+                    <ul class="tags">
+                        <li>UX/UI design</li>
+                        <li>Wireframing</li>
+                        <li>Design systems</li>
+                    </ul>
+                </div>
+                <div class="card rv">
+                    <h3>Web</h3>
+                    <ul class="tags">
+                        <li>Frontend</li>
+                        <li>Backend</li>
+                        <li>Full stack</li>
+                    </ul>
+                </div>
+                <div class="card rv">
+                    <h3>Linux</h3>
+                    <ul class="tags">
+                        <li>Ubuntu</li>
+                        <li>Command line</li>
+                        <li>Nginx</li>
+                        <li>systemd</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="learning">
+            <h2><small>learning</small>Where I study</h2>
+            <div class="card rv">
+                <ol>
+                    <li><b>ETEC</b><span>Web frontend and backend</span></li>
+                    <li><b>Small Labs</b><span>Full stack development</span></li>
+                    <li><b>SalaCyber</b><span>SNCF, Network and CyberSecurity Foundation</span></li>
+                </ol>
+                <h3>Now learning</h3>
+                <ul class="tags">
+                    <li>Linux administration</li>
+                    <li>Securing web servers</li>
+                    <li>Network and cybersecurity foundations</li>
+                    <li>Secure web development</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2><small>projects</small>Work in progress</h2>
+            <div class="card soon rv"><span class="pulse" aria-hidden="true"></span>
+                <p>My first public projects will appear here soon.</p>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2><small>contact</small>Let's talk</h2>
+            <div class="links rv">
+                <a href="mailto:koemsarinrithy1@gmail.com"><b>email</b><span>koemsarinrithy1@gmail.com</span></a>
+                <a href="https://github.com/koemsarinrithy" target="_blank"
+                    rel="noopener noreferrer"><b>github</b><span>github.com/koemsarinrithy</span></a>
+                <a href="https://t.me/azurenghas" target="_blank"
+                    rel="noopener noreferrer"><b>telegram</b><span>@azurenghas</span></a>
+            </div>
+        </section>
+    </main>
+    <footer>Served with Nginx on Linux</footer>
+
+    <script>
+        (function () {
+            var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var cv = document.getElementById('net'), ctx = cv.getContext('2d');
+            var W, H, pts = [], mouse = { x: -999, y: -999 };
+
+            function init() {
+                W = cv.width = innerWidth; H = cv.height = innerHeight;
+                var n = Math.min(80, Math.floor(W * H / 18000));
+                pts = [];
+                for (var i = 0; i < n; i++) pts.push({
+                    x: Math.random() * W, y: Math.random() * H,
+                    vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
+                    a: Math.random() < .15
+                });
+            }
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+                for (var i = 0; i < pts.length; i++) {
+                    var p = pts[i];
+                    if (!reduce) {
+                        p.x += p.vx; p.y += p.vy;
+                        if (p.x < 0 || p.x > W) p.vx *= -1;
+                        if (p.y < 0 || p.y > H) p.vy *= -1;
+                    }
+                    for (var j = i + 1; j < pts.length; j++) {
+                        var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = Math.sqrt(dx * dx + dy * dy);
+                        if (d < 130) {
+                            ctx.strokeStyle = 'rgba(94,234,212,' + (0.18 * (1 - d / 130)) + ')';
+                            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+                        }
+                    }
+                    var mx = p.x - mouse.x, my = p.y - mouse.y, md = Math.sqrt(mx * mx + my * my);
+                    if (md < 180) {
+                        ctx.strokeStyle = 'rgba(255,180,84,' + (0.5 * (1 - md / 180)) + ')';
+                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+                    }
+                    ctx.fillStyle = p.a ? '#ffb454' : 'rgba(94,234,212,.7)';
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.a ? 2.4 : 1.6, 0, 6.283); ctx.fill();
+                }
+                if (!reduce) requestAnimationFrame(draw);
+            }
+            init(); draw();
+            addEventListener('resize', function () { init(); if (reduce) draw(); });
+            addEventListener('mousemove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; });
+            addEventListener('touchmove', function (e) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }, { passive: true });
+
+            if (!reduce && 'IntersectionObserver' in window) {
+                document.documentElement.classList.add('js');
+                var io = new IntersectionObserver(function (es) {
+                    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+                }, { threshold: 0.12 });
+                document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+            }
+        })();
+    </script>
+</body>
+
+</html>
